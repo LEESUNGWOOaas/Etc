@@ -1,5 +1,7 @@
 package com.project.etc.admin.board.mapper;
 
+import java.util.List;
+
 import org.apache.ibatis.annotations.Mapper;
 
 import com.project.etc.vo.BoardVO;
@@ -7,7 +9,7 @@ import com.project.etc.vo.BoardVO;
 @Mapper
 public interface AdminBoardMapper {
 
-	BoardVO selectBoardList(BoardVO boardVO)throws Exception;
+	List<BoardVO> selectBoardList(BoardVO boardVO)throws Exception;
 
 	BoardVO selectBoard(BoardVO boardVO)throws Exception;
 

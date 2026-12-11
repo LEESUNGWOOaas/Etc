@@ -1,5 +1,7 @@
 package com.project.etc.admin.board.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,7 +14,7 @@ public class AdminBoardServiceImpl implements AdminBoardService{
 	AdminBoardMapper mapper;
 	
 	@Override
-	public BoardVO selectBoardList(BoardVO boardVO) throws Exception {
+	public List<BoardVO> selectBoardList(BoardVO boardVO) throws Exception {
 		
 		return mapper.selectBoardList(boardVO);
 	}

@@ -10,12 +10,15 @@ import lombok.Data;
 
 @Data
 public class BoardVO extends CommonVO{
+	private String process = "board";
+	
 	private int BoardNo;
 	private String boardName;
 	private String title;
 	private String content;
 	private String writer;
 	private Timestamp createDate; 
+	private Timestamp updateDate;
 	private String year;
 	private int readCount;
 	private String deleteYn;

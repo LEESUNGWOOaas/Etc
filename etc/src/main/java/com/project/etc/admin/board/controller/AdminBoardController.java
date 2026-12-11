@@ -1,6 +1,7 @@
 package com.project.etc.admin.board.controller;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +20,7 @@ public class AdminBoardController {
 	
 	@RequestMapping({"/","/admin","/admin/board/boardList"})
 	public String BoardList(Model model,BoardVO boardVO) throws Exception {
-		BoardVO list = boardService.selectBoard(boardVO);
+		List<BoardVO> list = boardService.selectBoardList(boardVO);
 		model.addAttribute("list",list);
 		return "board/List.admin";
 	}

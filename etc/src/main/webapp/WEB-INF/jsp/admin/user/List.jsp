@@ -18,7 +18,7 @@
 	<div class="row mb-10 ">
 		<div class="col-sm-12 text-right">
 
-			 <a href="/admin/manager/form" class="btn btn-sm btn-primary">등록</a><br/>
+			 <a href="/admin/user/form" class="btn btn-sm btn-primary">등록</a><br/>
 		</div>
 	</div>
 	
@@ -26,7 +26,7 @@
 		
 		<div class="panel-body">
 			
-			<form id="searchForm" action="/admin/manager">
+			<form id="searchForm" action="/admin/user/userList">
 			<div class="row mb-10 ">
 				<div class="col-sm-6 pt-10">
 					전체 <span class="text-red" style="color:red">${pageVO.totSize }</span>건
@@ -36,11 +36,11 @@
 					<div class="input-group">
 						<div class="input-group-addon">
 							<select name="searchType">						
-								<option value="mamager_name"<c:if test="${managerVO.searchType eq 'managerName'}">selected</c:if>>이름</option>
-								<option value="mamager_id" <c:if test="${managerVO.searchType eq 'managerId'}">selected</c:if>>아이디</option>
+								<option value="mamager_name"<c:if test="${userVO.searchType eq 'userName'}">selected</c:if>>이름</option>
+								<option value="mamager_id" <c:if test="${userVO.searchType eq 'userId'}">selected</c:if>>아이디</option>
 							</select>
 						</div>
-						<input type="text" name="searchKeyword" class="form-control" value="${managerVO.searchKeyword}">
+						<input type="text" name="searchKeyword" class="form-control" value="${userVO.searchKeyword}">
 						<span class="input-group-btn">
 							<button type="submit" class="btn btn-primary">검색
 								<span class="glyphicon glyphicon-search" aria-hidden="true"></span>
@@ -68,14 +68,14 @@
 							</thead>
 							<tbody>
 							<c:set var="rownum" value="${pageVO.rownum }"/>
-								<c:forEach var="item" items="${managerList}">
+								<c:forEach var="item" items="${list}">
 								<tr>
 									<td>${rownum}</td>
-									<td><a onclick = "view(${item.managerNo})">${item.managerId }<a></td>
-									<td>${item.managerName }</td>
-									<td><fmt:formatDate value="${item.insertDate }" pattern="yyyy-MM-dd"/></td>
+									<td><a onclick = "view(${item.userNo})">${item.userId }<a></td>
+									<td>${item.userName }</td>
+									<td><fmt:formatDate value="${item.createDate }" pattern="yyyy-MM-dd"/></td>
 									<td><input type="button" class="btn btn-xs btn-danger" value="삭제"
-											onclick="del('${item.managerNo}')"></td>
+											onclick="del('${item.userNo}')"></td>
 								</tr>
 								<c:set var="rownum" value="${rownum-1 }"/>
 								</c:forEach>
@@ -92,16 +92,16 @@
 	</div>
 </div>
 <script>
-	function view(managerNo){
-		location.href= managerNo+'?'+window.location.search.substring(1);
+	function view(userNo){
+		location.href= userNo+'?'+window.location.search.substring(1);
 	}
-	function del(managerNo){
+	function del(userNo){
 		if (!confirm('삭제하시겠습니까?')) return ;
 		var param ={
-				managerNo : managerNo
+				userNo : userNo
 		}
 		$.ajax({
-			url:"/admin/manager/delete",
+			url:"/admin/user/delete",
 			type:'POST',
 			data:param,	
 			dataType:'json',	

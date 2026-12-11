@@ -17,7 +17,7 @@
 		</div>
 		<div class="panel-body">
 			<form id="regForm" class="form-horizontal" >
-				<input type="hidden" name="managerNo" value="${empty managerVO? 0:managerVO.managerNo}">
+				<input type="hidden" name="userNo" value="${empty userVO? 0:userVO.userNo}">
 			
 				<table class="table table-bordered">
 					<colgroup>
@@ -28,23 +28,23 @@
 					
 					<tr>
 						<th>이름</th>
-						<td><input type="text" name="managerName" id="managerName" title="이름" value="${managerVO.managerName }" ></td>
+						<td><input type="text" name="userName" id="userName" title="이름" value="${userVO.userName }" ></td>
 					</tr>
 					<tr>
 						<th>연락처</th>
-						<td><input type="text" name="phone" id="phone" title="연락처" value="${managerVO.phone }" ></td>
+						<td><input type="text" name="phone" id="phone" title="연락처" value="${userVO.phone }" ></td>
 					</tr>
 					<tr>
 						<th>이메일</th>
-						<td><input type="text" name="email" id="email" title="이메일" value="${managerVO.email }" ></td>
+						<td><input type="text" name="email" id="email" title="이메일" value="${userVO.email }" ></td>
 					</tr>
 					<tr>
 						<th>아이디</th>
-						<td><input type="text" name="managerId" id="managerId" title="아이디" value="${managerVO.managerId }" ></td>
+						<td><input type="text" name="userId" id="userId" title="아이디" value="${userVO.userId }" ></td>
 					</tr>
 					<tr>
 						<th>비밀번호</th>
-						<td><input type="password"  class="managerPassword" name="managerPassword" id="managerPassword" title="비밀번호" required>※비밀번호 미입력시 기존 비밀번호가 유지됩니다.</td>
+						<td><input type="password"  class="password" name="password" id="password" title="비밀번호" required>※비밀번호 미입력시 기존 비밀번호가 유지됩니다.</td>
 					</tr>
 				</table>
 				
@@ -66,38 +66,38 @@
 <script>
 
 $(function(){
-	activeMenu('/admin/manager');
+	activeMenu('/admin/user');
 	
 });
 
 function goList() {
 	var params = fnGetPrevParmas("");
-	fnRedirect("/admin/manager");
+	fnRedirect("/admin/user");
 }
 
 function cancel(){
-	var url = "${empty managerVO? 'list':managerVO.managerNo}";
-	var params = fnGetPrevParmas("managerNo");
+	var url = "${empty userVO? 'list':userVO.userNo}";
+	var params = fnGetPrevParmas("userNo");
 	fnRedirect(url+'?'+params);
 }
 
 
 $(function(){
-	var pwd = "${managerVO.managerPassword}";
-	$('input').find("#managerPassword").prop("required", true);
+	var pwd = "${userVO.password}";
+	$('input').find("#password").prop("required", true);
 });
 
 function save(){
 	
 	
 	var param = $('#regForm').serialize();
-	var pwd = $('.managerPassword').val();
-	var memberId =$('#memberId').val();
+	var pwd = $('.password').val();
+	var userId =$('#userId').val();
 
 	
  
 	$.ajax({
-	    url : "/admin/manager/save",
+	    url : "/admin/user/save",
 		type: 'POST',
 		data: param,
 		dataType: 'json',

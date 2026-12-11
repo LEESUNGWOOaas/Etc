@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.project.etc.admin.user.mapper.AdminUserMapper">
+	<select id="selectUserList" parameterType="userVO" resultType="userVO">
+		SELECT userNo,
+			   userId,
+			   userName,
+			   phone,
+			   address,
+			   team,
+			   email,
+			   createDate,
+			   deleteYn
+			   
+		FROM   user
+		
+		WHERE deleteYn = 'N'
+	</select>
+	
+	<select id="selectUserListCount" parameterType="userVO" resultType="userVO">
+		select count(*) 
+		from user
+		where deleteYn = 'N' 
+	</select>
+	
+	<select id="selectUser" parameterType="userVO" resultType="userVO">
+		SELECT userNo,
+			   userId,
+			   userName,
+			   phone,
+			   address,
+			   team,
+			   email,
+			   createDate,
+			   deleteYn
+			   
+		FROM   user
+		where userNo = #{userNo}
+	</select>
+	
+	<insert id="userInsert" parameterType="userVO" useGeneratedKeys="true">
+		INSERT INTO user
+			set userId = #{userId},
+				userName = #{userName},
+				password =#{password},
+				address = #{address},
+				team = #{team},
+				email = #{email},
+				createDate = now(),
+				updateDate = now()
+				
+	</insert>
+	
+	<update id="userUpdate" parameterType="userVO">
+		UPDATE user
+		
+		   SET userId = #{userId},
+				userName = #{userName},
+				password =#{password},
+				address = #{address},
+				team = #{team},
+				eamil = #{email},
+				updateDate = now()
+				
+		 WHERE userNo = #{userNo}		   	
+	</update>
+
+	<update id="userDelete" parameterType="userVO">
+		UPDATE user
+		   
+		   SET deleteYn = 'Y'
+		   
+		WHERE  userNo = #{userNo}
+	</update>
+</mapper>

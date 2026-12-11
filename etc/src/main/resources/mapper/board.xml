@@ -36,7 +36,8 @@
 				content = #{content},
 				writer = #{writer},
 				year = #{year},
-				createDate = #{createDate}
+				createDate = now(),
+				updateDate = now()
 	</insert>
 	
 	<update id="udpateBoard" parameterType="boardVO">
@@ -47,7 +48,7 @@
 			   content = #{content},
 			   writer = #{writer},
 			   year = #{year},
-			   createDate = #{createDate}
+			   updateDate = now()
 			
 		 WHERE boardNo = #{boardNo}		   	
 	</update>

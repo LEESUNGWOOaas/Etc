@@ -25,26 +25,26 @@
 
 				<tr>
 					<th>이름</th>
-					<td>${managerVO.managerName}</td>
+					<td>${userVO.userName}</td>
 				</tr>
 				<tr>
 					<th>연락처</th>
-					<td>${managerVO.phone}</td>
+					<td>${userVO.phone}</td>
 				</tr>
 				<tr>
 					<th>이메일</th>
-					<td>${managerVO.email}</td>
+					<td>${userVO.email}</td>
 				</tr>
 				<tr>
 					<th>아이디</th>
-					<td>${managerVO.memberId}</td>
+					<td>${userVO.userId}</td>
 				</tr>
 			</table>
 			
 			<div class="form-group">
 				<div class="col-sm-12 text-center">
-                       <input type="button" class="btn btn-success" value="수정" onclick="goForm(${managerVO.managerNo})"> 
-                       <input type="button" class="btn btn-danger" value="삭제" onclick="del(${managerVO.managerNo})"> 
+                       <input type="button" class="btn btn-success" value="수정" onclick="goForm(${userVO.userNo})"> 
+                       <input type="button" class="btn btn-danger" value="삭제" onclick="del(${userVO.userNo})"> 
                        <input type="button" class="btn btn-default" value="목록으로" onclick="goList();"> 
 				</div>
 			</div>
@@ -58,7 +58,7 @@
 
 
 $(function(){
-	activeMenu('/admin/manager');
+	activeMenu('/admin/user');
 });
 
 function goList() {
@@ -66,16 +66,16 @@ function goList() {
 	fnRedirect("./list");
 }
 
-function goForm(managerNo) {
-	location.href='./form?managerNo='+memberNo+'&'+window.location.search.substring(1);
+function goForm(userNo) {
+	location.href='./form?userNo='+userNo+'&'+window.location.search.substring(1);
 }
 
 
-function del(managerNo) {
+function del(userNo) {
 	if(!confirm("삭제하시겠습니까?")) return;
 	
 	var params = {
-		"managerNo": managerNo
+		"userNo": userNo
 	}
 
 	$.ajax({
