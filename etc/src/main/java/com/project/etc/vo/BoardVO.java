@@ -1,0 +1,22 @@
+package com.project.etc.vo;
+
+import java.sql.Timestamp;
+
+import org.apache.ibatis.type.Alias;
+
+import lombok.Data;
+
+@Alias("boardVO")
+
+@Data
+public class BoardVO {
+	private int BoardNo;
+	private String boardName;
+	private String title;
+	private String content;
+	private String writer;
+	private Timestamp createDate; 
+	private String year;
+	private int readCount;
+	private String deleteYn;
+}
