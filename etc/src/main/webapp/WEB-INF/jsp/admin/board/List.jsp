@@ -78,7 +78,7 @@
 												N
 											</c:otherwise>
 										</c:choose></td>
-									<td><fmt:formatDate value="${item.insertDate }" pattern="yyyy-MM-dd"/> </td>
+									<td><fmt:formatDate value="${item.createDate }" pattern="yyyy-MM-dd"/> </td>
 									 <td><input type="button" class="btn btn-xs btn-danger" value="삭제"
 											onclick="del('${item.boardNo}')"></td></td> 
 								</tr>

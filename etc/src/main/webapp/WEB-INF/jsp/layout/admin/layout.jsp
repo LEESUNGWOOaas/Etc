@@ -100,7 +100,7 @@
 			
 					
 					<li class="li-menu">
-						<a href="/admin/manager"><i class="fa fa-dashboard"></i>Manager</a>
+						<a href="/admin/user/userList"><i class="fa fa-dashboard"></i>Manager</a>
 						</li>
 
 					<li class="li-menu">

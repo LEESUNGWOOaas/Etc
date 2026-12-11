@@ -9,7 +9,7 @@ import lombok.Data;
 @Alias("boardVO")
 
 @Data
-public class BoardVO {
+public class BoardVO extends CommonVO{
 	private int BoardNo;
 	private String boardName;
 	private String title;

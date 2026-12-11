@@ -34,12 +34,12 @@
 				</tr>
 				
 				<tr>
-					<th>논문명</th>
+					<th>제목</th>
 					<td>${board.title }</td>
 				</tr>
 				
 				<tr>
-					<th>주저자</th>
+					<th>작성자</th>
 					<td>${board.writer }</td>
 				</tr>
 				
@@ -49,7 +49,7 @@
 					<td style=" line-height: 1.5em">${board.content }</td>
 				</tr>
 				 <tr>
-					<th>표지 파일</th>
+					<th>파일</th>
 					<td>
 						<ul class="list-unstyled">
 							<c:forEach var="item" items="${board.fFileList }">

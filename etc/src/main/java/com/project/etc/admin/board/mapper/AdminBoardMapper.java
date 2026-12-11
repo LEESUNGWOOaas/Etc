@@ -7,6 +7,14 @@ import com.project.etc.vo.BoardVO;
 @Mapper
 public interface AdminBoardMapper {
 
-	 BoardVO selectBoard(BoardVO boardVO)throws Exception;
+	BoardVO selectBoardList(BoardVO boardVO)throws Exception;
+
+	BoardVO selectBoard(BoardVO boardVO)throws Exception;
+
+	int insertBoard(BoardVO boardVO)throws Exception;
+
+	int updateBoard(BoardVO boardVO)throws Exception;
+
+	int deleteBoard(BoardVO boardVO)throws Exception;
 
 }

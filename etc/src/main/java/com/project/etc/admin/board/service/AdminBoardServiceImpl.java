@@ -12,9 +12,34 @@ public class AdminBoardServiceImpl implements AdminBoardService{
 	AdminBoardMapper mapper;
 	
 	@Override
-	public BoardVO selectBoard(BoardVO boardVO) throws Exception {
+	public BoardVO selectBoardList(BoardVO boardVO) throws Exception {
 		
+		return mapper.selectBoardList(boardVO);
+	}
+
+	@Override
+	public BoardVO selectBoard(BoardVO boardVO) throws Exception {
+		// TODO Auto-generated method stub
 		return mapper.selectBoard(boardVO);
+	}
+
+	@Override
+	public int insertBoard(BoardVO boardVO) throws Exception {
+		int result = 0;
+		
+		if(boardVO.getBoardNo() == 0) {
+			result = mapper.insertBoard(boardVO);
+		}else {
+			result = mapper.updateBoard(boardVO);
+		}
+		
+		return result;
+	}
+
+	@Override
+	public int deleteBoard(BoardVO boardVO) throws Exception {
+		// TODO Auto-generated method stub
+		return mapper.deleteBoard(boardVO);
 	}
 
 }
