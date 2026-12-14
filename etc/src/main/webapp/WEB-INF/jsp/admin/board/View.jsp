@@ -52,7 +52,7 @@
 					<th>파일</th>
 					<td>
 						<ul class="list-unstyled">
-							<c:forEach var="item" items="${board.fFileList }">
+							<c:forEach var="item" items="${board.fileList }">
 								<li class="mb-5">
 									<a class="bold" onclick="fnFileDown('${item.fileNoAES}')">${item.fileName }</a> &nbsp; 
 									[${item.fileSizeMB } M]

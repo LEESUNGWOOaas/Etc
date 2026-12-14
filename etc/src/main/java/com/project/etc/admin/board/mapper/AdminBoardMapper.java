@@ -19,4 +19,6 @@ public interface AdminBoardMapper {
 
 	int deleteBoard(BoardVO boardVO)throws Exception;
 
+	int selectBoardListCount(BoardVO boardVO)throws Exception;
+
 }

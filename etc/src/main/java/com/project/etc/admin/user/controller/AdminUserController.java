@@ -22,6 +22,7 @@ public class AdminUserController {
 	public String userList(Model model,UserVO userVO) throws Exception {
 		List<UserVO> list = userService.selectUserList(userVO);
 		model.addAttribute("list",list);
+		model.addAttribute("pageVO", userVO.getPageVO()); 
 		return "user/List.admin";
 	}
 	

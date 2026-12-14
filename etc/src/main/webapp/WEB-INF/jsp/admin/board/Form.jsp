@@ -78,7 +78,7 @@ $(function(){
 
 function goList() {
 	var params = fnGetPrevParmas("");
-	fnRedirect("/admin/board/");
+	fnRedirect("/admin/board/boardList");
 }
 
 function cancel(){

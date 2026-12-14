@@ -101,12 +101,15 @@
 					
 					<li class="li-menu">
 						<a href="/admin/user/userList"><i class="fa fa-dashboard"></i>Manager</a>
-						</li>
-
+					</li>
+					
+					<li class="li-menu">
+						<a href="/admin/stats/chartList"><i class="fa fa-dashboard"></i>Chart</a>
+					</li>
+					
 					<li class="li-menu">
 						<a href="/admin/board/boardList"><i class="fa fa-edit"></i>Board</a>
 						<ul class="nav nav-second-level">
-						 
 							<li>
 								<a href="/admin/board/boardList">board</a>
 							</li>

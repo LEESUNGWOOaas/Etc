@@ -1,5 +1,7 @@
 package com.project.etc.vo;
 
+import java.util.List;
+
 import lombok.Data;
 
 @Data
@@ -17,4 +19,5 @@ public class CommonVO {
 	
 	private PageVO pageVO;
 	
+	private List<FileVO> fileList;
 }

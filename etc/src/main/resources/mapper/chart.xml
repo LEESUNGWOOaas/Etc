@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.project.etc.admin.stats.mapper.AdminStatsMapper">
+	<select id="selectChart1" resultType="map">
+	    SELECT 'board' AS board,
+	           COUNT(CASE WHEN DATE(createDate) = CURDATE() THEN 1 END) AS today,
+	           COUNT(*) AS total
+	    FROM board
+	    WHERE deleteYn = 'N'
+	</select>
+	
+	<select id="selectChart2" resultType="map">
+    SELECT 'user' AS user,
+           COUNT(CASE WHEN DATE(createDate) = CURDATE() THEN 1 END) AS today,
+           COUNT(*) AS total
+    FROM user
+    WHERE deleteYn = 'N'
+	</select>
+	
+</mapper>

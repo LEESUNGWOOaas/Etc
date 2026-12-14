@@ -16,6 +16,14 @@
 		WHERE deleteYn = 'N'
 	</select>
 	
+	<select id="selectBoardListCount" parameterType="boardVO" resultType="int">
+		SELECT	count(*)
+		
+		  FROM  board
+		  
+ 		 WHERE  deleteYn = 'N'
+	</select>
+	
 	<select id="selectBoard" parameterType="boardVO" resultType="boardVO">
 		SELECT boardNo,
 			   boardName,

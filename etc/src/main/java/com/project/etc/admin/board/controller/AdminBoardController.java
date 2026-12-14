@@ -22,6 +22,7 @@ public class AdminBoardController {
 	public String BoardList(Model model,BoardVO boardVO) throws Exception {
 		List<BoardVO> list = boardService.selectBoardList(boardVO);
 		model.addAttribute("list",list);
+		model.addAttribute("pageVO", boardVO.getPageVO()); 
 		return "board/List.admin";
 	}
 	

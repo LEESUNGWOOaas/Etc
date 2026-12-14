@@ -17,7 +17,7 @@
 		WHERE deleteYn = 'N'
 	</select>
 	
-	<select id="selectUserListCount" parameterType="userVO" resultType="userVO">
+	<select id="selectUserListCount" parameterType="userVO" resultType="int">
 		select count(*) 
 		from user
 		where deleteYn = 'N' 

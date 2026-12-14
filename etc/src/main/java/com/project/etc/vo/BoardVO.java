@@ -1,6 +1,7 @@
 package com.project.etc.vo;
 
 import java.sql.Timestamp;
+import java.util.List;
 
 import org.apache.ibatis.type.Alias;
 
@@ -22,4 +23,9 @@ public class BoardVO extends CommonVO{
 	private String year;
 	private int readCount;
 	private String deleteYn;
+	
+	private String thumbnail;
+	
+	List<FileVO> fileList;
+	
 }
