@@ -25,6 +25,8 @@
         <link href="/assets/front/css/styles.css" rel="stylesheet" />
         <!-- fn함수 사용 -->
         <script src="/assets/common/js/common.js"></script>
+        <!-- Devicon 사용 -->
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -38,7 +40,7 @@
                         <li class="nav-item"><a class="nav-link" href="#services">Skill</a></li>
                         <li class="nav-item"><a class="nav-link" href="/front/board/boardList">Board</a></li>
                         <li class="nav-item"><a class="nav-link" href="/front/introduce/introduceList">Introduce</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/front/game/gameList">Game</a></li>
                     </ul>
                 </div>
             </div>

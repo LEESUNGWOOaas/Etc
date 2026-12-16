@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.project.etc.front.game.mapper.GameMapper">
+
+    <select id="selectChampionCount" resultType="int">
+        SELECT COUNT(*) FROM champion
+    </select>
+
+    <select id="selectChampionList" resultType="map">
+        SELECT champion_id AS championId, name, title, tags
+        FROM champion
+        <where>
+            <if test="keyword != null and keyword != ''">
+                name LIKE CONCAT('%', #{keyword}, '%') OR champion_id LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY name
+    </select>
+
+    <select id="selectChampion" resultType="map">
+        SELECT champion_id AS championId, name, title, blurb, tags,
+               attack, defense, magic, difficulty, version
+        FROM champion WHERE champion_id = #{championId}
+    </select>
+
+    <insert id="insertChampion" parameterType="map">
+        INSERT INTO champion (champion_id, champion_key, name, title, blurb, tags, attack, defense, magic, difficulty, version)
+        VALUES (#{championId}, #{championKey}, #{name}, #{title}, #{blurb}, #{tags}, #{attack}, #{defense}, #{magic}, #{difficulty}, #{version})
+        ON DUPLICATE KEY UPDATE
+            name=#{name}, title=#{title}, blurb=#{blurb}, tags=#{tags},
+            attack=#{attack}, defense=#{defense}, magic=#{magic}, difficulty=#{difficulty},
+            version=#{version}, reg_date=NOW()
+    </insert>
+    
+    
+    <select id="selectAnalysis" resultType="string">
+	    SELECT analysis_json FROM champion_analysis
+	    WHERE champion_id = #{championId} AND lane = #{lane}
+	      AND reg_date > DATE_SUB(NOW(), INTERVAL 1 DAY)
+	</select>
+
+	<insert id="upsertAnalysis">
+	    INSERT INTO champion_analysis (champion_id, lane, analysis_json)
+	    VALUES (#{championId}, #{lane}, #{json})
+	    ON DUPLICATE KEY UPDATE analysis_json = #{json}, reg_date = NOW()
+	</insert>
+	
+	<select id="selectChampionKeyList" resultType="map">
+        SELECT champion_key AS championKey, champion_id AS championId FROM champion
+    </select>
+</mapper>

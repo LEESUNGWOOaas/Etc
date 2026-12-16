@@ -11,7 +11,7 @@ import com.project.etc.admin.board.service.AdminBoardService;
 import com.project.etc.vo.BoardVO;
 
 @Controller
-public class boardController {
+public class BoardController {
 	@Autowired
 	AdminBoardService boardService;
 	

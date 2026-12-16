@@ -27,12 +27,14 @@
                 <hr class="divider" />
                 <div class="row gx-4 gx-lg-5">
                     <div class="col-lg-3 col-md-6 text-center">
-                        <div clcass="mt-5">
-                            <div class="mb-2"><img src="/assets/front/assets/img/java.png"/></div>
-                            <h3 class="h4 mb-2">JAVA</h3>
-                            <p class="text-muted mb-0"></p>
-                        </div>
-                    </div>
+                        <div class="mt-5">
+				            <div class="mb-2">
+				                <i class="devicon-java-plain colored" style="font-size: 4rem;"></i>
+				            </div>
+				            <h3 class="h4 mb-2">JAVA</h3>
+				            <p class="text-muted mb-0"></p>
+				        </div>
+				    </div>
                     <div class="col-lg-3 col-md-6 text-center">
                         <div class="mt-5">
                             <div class="mb-2"><img src="/assets/front/assets/img/springboot.png"/></div>
@@ -41,19 +43,23 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6 text-center">
-                        <div class="mt-5">
-                            <div class="mb-2"><img src="/assets/front/assets/img/javascript.png"/></div>
-                            <h3 class="h4 mb-2">Java Script</h3>
-                            <p class="text-muted mb-0"></p>
-                        </div>
-                    </div>
+				        <div class="mt-5">
+				            <div class="mb-2">
+				                <i class="devicon-javascript-plain colored" style="font-size: 4rem;"></i>
+				            </div>
+				            <h3 class="h4 mb-2">JavaScript</h3>
+				            <p class="text-muted mb-0"></p>
+				        </div>
+				    </div>
                     <div class="col-lg-3 col-md-6 text-center">
-                        <div class="mt-5">
-                            <div class="mb-2"><img src="/assets/front/assets/img/mysql.jpg"/></div>
-                            <h3 class="h4 mb-2">MYSQL</h3>
-                            <p class="text-muted mb-0"></p>
-                        </div>
-                    </div>
+	        <div class="mt-5">
+	            <div class="mb-2">
+	                <i class="devicon-mysql-plain colored" style="font-size: 4rem;"></i>
+	            </div>
+	            <h3 class="h4 mb-2">MySQL</h3>
+	            <p class="text-muted mb-0"></p>
+	        </div>
+	    </div>
                 </div>
             </div>
         </section>
