@@ -128,34 +128,70 @@ html, body { margin: 0; padding: 0; background: #0a1428; }
 }
 
 /* 목록에서 넘어올 때의 전체화면 이미지 (서서히 사라짐) */
+.champ-zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-size: cover;
+    background-position: center 20%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.7s ease;
+    transform: scale(1.03);
+}
+.champ-zoom.on {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* View 페이지 진입 페이드인 */
+.cv-enter-init {
+    opacity: 0;
+}
+.cv-enter-active {
+    opacity: 1;
+    transition: opacity 0.95s ease;
+}
 .champ-intro {
     display: none; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
     background: #0a1428 center 20% / cover no-repeat;
-    opacity: 1; transition: opacity .8s ease;
+    opacity: 1; transform: scale(1);
+    transition: opacity .4s ease, transform .5s ease;
 }
-.champ-intro.out { opacity: 0; }
+.champ-intro.out { opacity: 0; transform: scale(1.06); }
 </style>
 <!-- 첫화면 효과  -->
+<!-- 목록에서 넘어올 때의 전체화면 이미지 효과 -->
 <div id="champIntro" class="champ-intro"></div>
 <script>
 (function () {
     var el = document.getElementById('champIntro');
-    var id = null;
-    try { id = sessionStorage.getItem('champIntro'); sessionStorage.removeItem('champIntro'); } catch (e) {}
+    var champId = "${champion.championId}";
+    var fromId = null;
+    try { fromId = sessionStorage.getItem('champIntro'); sessionStorage.removeItem('champIntro'); } catch (e) {}
 
-    // 목록에서 이 챔피언을 눌러서 넘어온 경우에만 실행 (주소를 직접 입력하거나 새로고침하면 효과 없음)
-    if (id !== "${champion.championId}") { el.parentNode.removeChild(el); return; }
+    function remove() { if (el && el.parentNode) el.parentNode.removeChild(el); }
 
-    el.style.backgroundImage = "url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/" + id + "_0.jpg')";
+    // 목록에서 이 챔피언을 눌러 온 경우에만 실행 (주소 직접 입력, 새로고침은 효과 없음)
+    if (!fromId || fromId.toLowerCase() !== champId.toLowerCase()) { remove(); return; }
+
+    el.style.backgroundImage = "url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/" + encodeURIComponent(champId) + "_0.jpg')";
     el.style.display = 'block';
-    setTimeout(function () { el.classList.add('out'); }, 200);                       // 0.2초 보여준 뒤 사라지기 시작
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1100);
+
+    // 이미지가 한 번 그려진 뒤(두 프레임 + 0.25초) 사라지기 시작
+    requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+            setTimeout(function () { el.classList.add('out'); }, 60);
+        });
+    });
+    setTimeout(remove, 800);
+
+    window.addEventListener('pageshow', function (e) { if (e.persisted) remove(); });   // 뒤로가기 캐시 대응
 })();
 </script>
-
 <div class="cv">
 
-    <!-- ================= 히어로 ================= -->
+    <!-- ================= 챔피언 ================= -->
     <header class="cv-hero">
         <div class="cv-wrap">
             <img class="cv-portrait"
@@ -431,6 +467,13 @@ function esc(s) {
 function pct(v)    { return (Number(v || 0) * 100).toFixed(2) + '%'; }
 function pctInt(v) { return Math.round(Number(v || 0) * 100) + '%'; }
 function champImg(id) { return DD_CDN + ddragonVersion + '/img/champion/' + encodeURIComponent(id) + '.png'; }
+
+function rateBadge(hasVs) {
+    return '<span style="display:inline-block; padding:2px 8px; border-radius:10px; font-size:.72rem; font-weight:700; margin-right:6px;'
+         + ' background:' + (hasVs ? 'rgba(77,141,255,.2)' : 'rgba(141,160,198,.18)') + ';'
+         + ' color:' + (hasVs ? 'var(--accent)' : 'var(--muted)') + ';">'
+         + (hasVs ? '상대 승률' : '전체 승률') + '</span>';
+}
 
 function metricBarRow(label, leftText, rightText, leftSharePct) {
     var p = Math.max(0, Math.min(100, Number(leftSharePct || 50)));
@@ -708,7 +751,7 @@ function renderEnemyList(autoSelect) {
     document.getElementById('enemyTotalCount').textContent = shown.length;
     var hw = document.getElementById('sortWinRate'), hp = document.getElementById('sortPlay');
     hw.textContent = '승률';
-    hw.title = '내 챔피언이 이 상대와 맞붙었을 때의 승률 (맞붙은 판만 집계)';
+    hw.title = '파란 "상대 승률": 내 챔피언과 맞붙은 판의 승률 / 회색 "전체 승률": 이 챔피언의 포지션 전체 평균';
     hw.style.color = sortKey === 'rate' ? 'var(--accent)' : '';
     hp.style.color = sortKey === 'games' ? 'var(--accent)' : '';
 
@@ -727,12 +770,18 @@ function renderEnemyList(autoSelect) {
         var it = shown[i];
         var color = it.rate >= 0.5 ? 'var(--win)' : 'var(--lose)';
         html += '<div class="cv-enemy-row' + (it.opponentKey === selectedOpp ? ' on' : '') + '" id="enemyRow_' + i + '" onclick="selectEnemy(' + i + ')">'
-              + '<div style="display:flex; align-items:center; gap:8px; min-width:0;">'
-              + (it.imageId ? '<img src="' + champImg(it.imageId) + '" alt="" style="width:28px; height:28px; border-radius:50%; flex-shrink:0;">' : '')
-              + '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + esc(it.name) + '</span></div>'
-              + '<div style="text-align:right; font-weight:700; color:' + color + ';">' + (it.hasVs ? pct(it.rate) : pctInt(it.rate) + '*') + '</div>'
-              + '<div style="text-align:right; color:var(--muted);">' + Number(it.games).toLocaleString() + '</div>'
-              + '</div>';
+        + '<div style="display:flex; align-items:center; gap:8px; min-width:0;">'
+        + (it.imageId ? '<img src="' + champImg(it.imageId) + '" alt="" style="width:28px; height:28px; border-radius:50%; flex-shrink:0;">' : '')
+        + '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + esc(it.name) + '</span></div>'
+        + '<div style="text-align:right;">'
+        +   '<div style="font-weight:700; color:' + color + ';">' + (it.hasVs ? pct(it.rate) : pctInt(it.rate)) + '</div>'
+        +   '<div style="font-size:.65rem; color:' + (it.hasVs ? 'var(--accent)' : 'var(--muted)') + ';">' + (it.hasVs ? '상대 승률' : '전체 승률') + '</div>'
+        + '</div>'
+        + '<div style="text-align:right;">'
+        +   '<div style="color:var(--muted);">' + Number(it.games).toLocaleString() + '</div>'
+        +   '<div style="font-size:.65rem; color:var(--muted);">' + (it.hasVs ? '맞대결' : '전체') + '</div>'
+        + '</div>'
+        + '</div>';
     }
     box.innerHTML = html;
 
@@ -758,18 +807,25 @@ function selectEnemy(idx) {
     if (it.hasVs) {
         document.getElementById('myMainWinRate').textContent = pct(it.vsWinRate);
         document.getElementById('enemyMainWinRate').textContent = pct(1 - it.vsWinRate);
-        html = metricBarRow('상대 전적 승률', pct(it.vsWinRate), pct(1 - it.vsWinRate), it.vsWinRate * 100)
-             + '<div style="color:var(--muted); font-size:.82rem; margin-bottom:14px;">상대 전적 표본 ' + Number(it.vsPlay).toLocaleString() + '판 (맞붙은 판만 집계)</div>';
+        html = metricBarRow('상대 승률', pct(it.vsWinRate), pct(1 - it.vsWinRate), it.vsWinRate * 100)
+             + '<div style="color:var(--muted); font-size:.82rem; margin-bottom:14px;">' + rateBadge(true)
+             + '맞붙은 ' + Number(it.vsPlay).toLocaleString() + '판 기준</div>';
     } else {
         document.getElementById('myMainWinRate').textContent = '-';
         document.getElementById('enemyMainWinRate').textContent = '-';
-        html = '<div style="color:var(--muted); font-size:.85rem; margin-bottom:14px;">이 상대와의 맞대결 기록이 없어 상대 전적을 표시할 수 없습니다.</div>';
+        var anyVs = counterEnemies.some(function (x) { return x.hasVs; });
+        html = '<div style="font-size:.9rem; margin-bottom:6px;">' + rateBadge(false)
+             + esc(it.name) + ' <b>' + pctInt(it.laneWinRate) + '</b>'
+             + ' <span style="color:var(--muted); font-size:.8rem;">(' + curLane.toUpperCase() + ' 모든 상대 평균)</span></div>'
+             + '<div style="color:var(--muted); font-size:.82rem; margin-bottom:14px;">'
+             + (anyVs ? '이 상대와의 맞대결 기록이 없어 상대 승률은 표시할 수 없습니다.'
+                      : 'op.gg에서 이 포지션의 상대 전적을 받지 못했습니다. (표본이 적거나 조회에 실패했습니다)')
+             + '</div>';
     }
     html += '<div style="color:var(--muted); font-size:.82rem; margin-bottom:6px;">'
-          + esc(it.name) + ' · ' + curLane.toUpperCase() + ' 전체 승률 ' + pctInt(it.laneWinRate) + ' (모든 상대 평균)'
-          + ' · 픽률 ' + pctInt(it.pickRate) + (it.tier ? ' · ' + it.tier + '티어' : '') + '</div>'
-          + '<div id="matchupGuide" class="cv-guide"><span style="color:var(--muted)">매치업 가이드 불러오는 중...</span></div>';
-    document.getElementById('matchupMetrics').innerHTML = html;
+        + esc(it.name) + ' · ' + curLane.toUpperCase() + ' 픽률 ' + pctInt(it.pickRate) + (it.tier ? ' · ' + it.tier + '티어' : '') + '</div>'
+        + '<div id="matchupGuide" class="cv-guide"><span style="color:var(--muted)">매치업 가이드 불러오는 중...</span></div>';
+  document.getElementById('matchupMetrics').innerHTML = html;
 
     loadGuide(it);
 }

@@ -90,9 +90,34 @@ html, body { margin: 0; padding: 0; background: #0a1428; }
 .champ-zoom {
     position: fixed; inset: 0; z-index: 9999; pointer-events: none;
     background: #0a1428 center 20% / cover no-repeat;
-    opacity: 0; transition: opacity .5s ease;
+    opacity: 0; transform: scale(1.04);
+    transition: opacity .25s ease, transform .4s ease;
 }
-.champ-zoom.on { opacity: 1; }
+.champ-zoom.on { opacity: 1; transform: scale(1); }
+
+/* View 페이지 진입 페이드인 */
+.cv-enter-init {
+    opacity: 0;
+}
+.cv-enter-active {
+    opacity: 1;
+    transition: opacity 0.65s ease;
+}
+
+/* View 쪽 스플래시 페이드아웃 레이어 */
+.champ-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background-size: cover;
+    background-position: center 20%;
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 0.65s ease;
+}
+.champ-intro.out {
+    opacity: 0;
+}
 </style>
 
 <div class="rift-bg">
@@ -259,36 +284,39 @@ html, body { margin: 0; padding: 0; background: #0a1428; }
 (function () {
     var SPLASH = 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/';
 
+    // 뒤로가기로 돌아왔을 때 남아 있는 오버레이 제거
+    window.addEventListener('pageshow', function () {
+        document.querySelectorAll('.champ-zoom').forEach(function (el) { el.parentNode.removeChild(el); });
+    });
+
     document.querySelectorAll('.champ-item > a').forEach(function (a) {
         var id = a.parentNode.dataset.id;
+        if (!id) return;
+        var src = SPLASH + encodeURIComponent(id) + '_0.jpg';
 
         // 마우스를 올리면 큰 이미지를 미리 받아 둠 (클릭했을 때 바로 나오도록)
-        a.addEventListener('mouseenter', function () {
-            (new Image()).src = SPLASH + encodeURIComponent(id) + '_0.jpg';
-        }, { once: true });
+        a.addEventListener('mouseenter', function () { (new Image()).src = src; }, { once: true });
 
         a.addEventListener('click', function (e) {
-            // Ctrl/Shift/휠 클릭(새 탭)은 원래 동작 그대로
-            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;   // 새 탭 열기는 원래 동작
             e.preventDefault();
 
-            var url = a.href, went = false;
-            function go() { if (!went) { went = true; location.href = url; } }
+            var url = a.href, moved = false;
+            function go() { if (!moved) { moved = true; location.href = url; } }
 
-            var src = SPLASH + encodeURIComponent(id) + '_0.jpg';
             var img = new Image();
             img.onload = function () {
+                try { sessionStorage.setItem('champIntro', id); } catch (err) {}
                 var ov = document.createElement('div');
                 ov.className = 'champ-zoom';
                 ov.style.backgroundImage = "url('" + src + "')";
                 document.body.appendChild(ov);
                 requestAnimationFrame(function () { ov.classList.add('on'); });
-                try { sessionStorage.setItem('champIntro', id); } catch (err) {}
-                setTimeout(go, 600);                    // 0.6초 뒤 이동 (페이드 인 0.5초)
+                setTimeout(go, 280);          // 페이드(0.5초)가 완전히 끝난 뒤 이동
             };
-            img.onerror = go;                            // 이미지를 못 받으면 효과 없이 바로 이동
+            img.onerror = go;                 // 이미지를 못 받으면 효과 없이 이동
             img.src = src;
-            setTimeout(go, 3000);                        // 네트워크가 느려도 3초 후엔 이동
+            setTimeout(go, 3000);             // 네트워크가 느려도 3초 후엔 이동
         });
     });
 })();
