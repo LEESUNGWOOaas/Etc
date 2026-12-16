@@ -126,7 +126,32 @@ html, body { margin: 0; padding: 0; background: #0a1428; }
     .cv-stats { grid-template-columns: repeat(3, 1fr); }
     .cv-back { margin-left: 0; }
 }
+
+/* 목록에서 넘어올 때의 전체화면 이미지 (서서히 사라짐) */
+.champ-intro {
+    display: none; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+    background: #0a1428 center 20% / cover no-repeat;
+    opacity: 1; transition: opacity .8s ease;
+}
+.champ-intro.out { opacity: 0; }
 </style>
+<!-- 첫화면 효과  -->
+<div id="champIntro" class="champ-intro"></div>
+<script>
+(function () {
+    var el = document.getElementById('champIntro');
+    var id = null;
+    try { id = sessionStorage.getItem('champIntro'); sessionStorage.removeItem('champIntro'); } catch (e) {}
+
+    // 목록에서 이 챔피언을 눌러서 넘어온 경우에만 실행 (주소를 직접 입력하거나 새로고침하면 효과 없음)
+    if (id !== "${champion.championId}") { el.parentNode.removeChild(el); return; }
+
+    el.style.backgroundImage = "url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/" + id + "_0.jpg')";
+    el.style.display = 'block';
+    setTimeout(function () { el.classList.add('out'); }, 200);                       // 0.2초 보여준 뒤 사라지기 시작
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1100);
+})();
+</script>
 
 <div class="cv">
 
@@ -734,7 +759,7 @@ function selectEnemy(idx) {
         document.getElementById('myMainWinRate').textContent = pct(it.vsWinRate);
         document.getElementById('enemyMainWinRate').textContent = pct(1 - it.vsWinRate);
         html = metricBarRow('상대 전적 승률', pct(it.vsWinRate), pct(1 - it.vsWinRate), it.vsWinRate * 100)
-             + '<div style="color:var(--muted); font-size:.82rem; margin-bottom:14px;">상대 전적 표본 ' + Number(it.vsPlay).toLocaleString() + '판 (이 상대와 맞붙은 판만 집계)</div>';
+             + '<div style="color:var(--muted); font-size:.82rem; margin-bottom:14px;">상대 전적 표본 ' + Number(it.vsPlay).toLocaleString() + '판 (맞붙은 판만 집계)</div>';
     } else {
         document.getElementById('myMainWinRate').textContent = '-';
         document.getElementById('enemyMainWinRate').textContent = '-';
